@@ -5,8 +5,8 @@ import path from 'node:path';
 import { projects } from '../src/data/projects.ts';
 
 describe('Data Integrity: Projects', () => {
-  it('contains all 7 cataloged projects with valid categories', () => {
-    assert.equal(projects.length, 7, 'Expected 7 projects in portfolio');
+  it('contains all 8 cataloged projects with valid categories', () => {
+    assert.equal(projects.length, 8, 'Expected 8 projects in portfolio');
     const validCategories = ['Backend & APIs', 'Full-Stack', 'Mobile'];
     for (const project of projects) {
       assert.ok(project.category, `Project ${project.slug} must have a category`);

@@ -278,12 +278,12 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        url: "projects/github-autopsy/report-desktop.png",
+        url: "projects/github-autopsy/report-desktop.webp",
         caption: "Comprehensive repository forensics dashboard with health metrics, AST module imports, and heuristic grades",
         isMobile: false,
       },
       {
-        url: "projects/github-autopsy/report-mobile.png",
+        url: "projects/github-autopsy/report-mobile.webp",
         caption: "Responsive mobile report layout with scrollable dependency graphs and findings",
         isMobile: true,
       },
@@ -407,12 +407,12 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        url: "projects/sukat-health-log/heart-rate-detail.png",
+        url: "projects/sukat-health-log/heart-rate-detail.webp",
         caption: "Heart rate sensor samples and hourly biometric distribution chart",
         isMobile: true,
       },
       {
-        url: "projects/sukat-health-log/sleep-detail.png",
+        url: "projects/sukat-health-log/sleep-detail.webp",
         caption: "Sleep stages breakdown and local time-series trends from Health Connect",
         isMobile: true,
       },
@@ -479,25 +479,91 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        url: "projects/nouri-meal-journal/today-dashboard.png",
+        url: "projects/nouri-meal-journal/today-dashboard.webp",
         caption: "Daily macro balance dashboard with caloric goal tracking and meal logs",
         isMobile: true,
       },
       {
-        url: "projects/nouri-meal-journal/dark-mode.png",
+        url: "projects/nouri-meal-journal/dark-mode.webp",
         caption: "OLED dark mode interface with real-time remaining calorie computation",
         isMobile: true,
       },
       {
-        url: "projects/nouri-meal-journal/camera-scanner.png",
+        url: "projects/nouri-meal-journal/camera-scanner.webp",
         caption: "CameraX viewfinder with on-device Google ML Kit barcode targeting",
         isMobile: true,
       },
       {
-        url: "projects/nouri-meal-journal/macro-chart.png",
+        url: "projects/nouri-meal-journal/macro-chart.webp",
         caption: "Interactive macronutrient distribution breakdown and trends",
         isMobile: true,
       },
+    ],
+    links: [
+      { label: "GitHub Repo", url: "https://github.com/Ru-Rus/Nouri" },
+    ],
+  },
+  {
+    slug: "bahaguard-ai",
+    title: "BahaGuard AI — Philippine Flood Reporting & Alert Platform",
+    category: "Full-Stack",
+    summary:
+      "Real-time flood reporting, automated Philippine news RSS ingestion, and property flood-risk auditing powered by .NET 10 Clean Architecture, Google Gemini AI, SQL Server, SignalR, and Angular 22.",
+    role: "Full-Stack & Backend Engineer — .NET 10 Clean Architecture, EF Core 10, SignalR, Gemini AI integration, Angular 22, Docker Compose",
+    team: "Solo project",
+    status: "real",
+    problem:
+      "During monsoon rains and typhoons across Metro Manila and the Philippines, actionable flood depth and passability reports are fragmented across social feeds and news outlets without spatial deduplication or real-time alerts.",
+    architecture: [
+      "4-layer .NET 10 Clean Architecture backend (Domain, Application, Infrastructure, Api) backed by SQL Server 2022 and EF Core 10",
+      "Background RSS ingestion worker polling Philippine news feeds with Gemini AI incident extraction and 250-meter spatial deduplication",
+      "SignalR real-time broadcast hub (/hubs/flood-alerts) pushing newly verified flood reports directly to connected Angular 22 + Leaflet map clients",
+      "Per-IP fixed-window rate limiter (10 submissions/min with RFC 7807 ProblemDetails 429 responses) and hardened security headers",
+      "Containerized 3-service Docker Compose stack (SQL Server 2022, .NET 10 API with Swagger UI, Angular 22 + Nginx)",
+    ],
+    decisions: [
+      {
+        title: "250-meter spatial deduplication for RSS + citizen reports",
+        detail:
+          "Merges overlapping news alerts and crowd-sourced reports within 250 meters into a single verified incident to prevent map clutter during severe weather events.",
+      },
+      {
+        title: "Graceful fallback when Gemini API key is absent",
+        detail:
+          "Structured the AI analyzer and news extractor behind Application interfaces so local development, unit tests, and degraded-network scenarios stay functional without external API keys.",
+      },
+      {
+        title: "8 automated xUnit suites + GitHub Actions CI",
+        detail:
+          "Covered domain entities, Gemini analyzer, RSS feed reader, spatial deduplication, property flood-risk audit, and API integration endpoints with automated CI on every PR.",
+      },
+    ],
+    metrics: [
+      "8 xUnit backend test suites + Angular 22 Vitest unit tests verified in CI",
+      "250 m spatial deduplication radius across automated RSS & commuter reports",
+      "10 req/min per-IP anti-spam rate limiter with RFC 7807 ProblemDetails responses",
+      "One-command Docker Compose deployment with OpenAPI & Swagger UI at /swagger",
+    ],
+    tech: [
+      "C#",
+      ".NET",
+      "SQL Server",
+      "Angular",
+      "TypeScript",
+      "Tailwind CSS",
+      "Docker",
+    ],
+    diagram: {
+      client: { id: "client", label: "Angular 22 + Leaflet", sublabel: "Interactive Map & SignalR" },
+      services: [
+        { id: "api", label: ".NET 10 REST API", sublabel: "Rate-Limited & Swagger UI" },
+        { id: "worker", label: "RSS Ingestion Worker", sublabel: "250m Spatial Deduplication" },
+        { id: "gemini", label: "Google Gemini AI", sublabel: "Flood Analysis & Extraction" },
+      ],
+      database: { id: "sqlserver", label: "SQL Server 2022", sublabel: "EF Core 10 Persistence" },
+    },
+    links: [
+      { label: "GitHub Repo", url: "https://github.com/Ru-Rus/BahaGuard-AI" },
     ],
   },
 ];
